@@ -1,0 +1,129 @@
+.app {
+    min-height: 100svh;
+    min-height: 100vh;
+    background: #060b14;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    padding: 1.5rem 2rem;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    gap: 1.25rem;
+}
+.topBar {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid #1e293b;
+}
+.brand {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    letter-spacing: -0.2px;
+}
+.errorBanner {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    gap: 0.75rem;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-left: 3px solid #ef4444;
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    color: #f87171;
+    font-size: 0.875rem;
+    -webkit-animation: slideDown 0.25s ease;
+    animation: slideDown 0.25s ease;
+}
+.errorDismiss {
+    background: none;
+    border: none;
+    color: #f87171;
+    cursor: pointer;
+    font-size: 0.85rem;
+    padding: 0.15rem 0.35rem;
+    border-radius: 4px;
+    line-height: 1;
+    opacity: 0.7;
+    -webkit-transition: opacity 0.15s;
+    transition: opacity 0.15s;
+    -ms-flex-negative: 0;
+    flex-shrink: 0;
+}
+.errorDismiss:hover {
+    opacity: 1;
+}
+.dashboard {
+    -webkit-box-flex: 1;
+    -ms-flex: 1;
+    flex: 1;
+    display: -ms-grid;
+    display: grid;
+    -ms-grid-columns: 400px 1.5rem 1fr;
+    grid-template-columns: 400px 1fr;
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    -webkit-box-align: start;
+    -ms-flex-align: start;
+    align-items: start;
+}
+@media (max-width: 900px) {
+    .dashboard {
+        -ms-grid-columns: 1fr;
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 600px) {
+    .app {
+        padding: 1rem;
+        gap: 1rem;
+    }
+    .brand {
+        font-size: 0.9rem;
+    }
+}
+@-webkit-keyframes slideDown {
+    from { opacity: 0; -webkit-transform: translateY(-8px); transform: translateY(-8px); }
+    to   { opacity: 1; -webkit-transform: translateY(0);    transform: translateY(0); }
+}
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .errorBanner {
+        -webkit-animation: none;
+        animation: none;
+    }
+}
